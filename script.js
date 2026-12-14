@@ -1,0 +1,16 @@
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+toggle.addEventListener('click', () => {
+  const opened = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(opened));
+});
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+document.getElementById('year').textContent = new Date().getFullYear();
+const glow = document.querySelector('.cursor-glow');
+window.addEventListener('pointermove', event => {
+  glow.style.left = event.clientX + 'px';
+  glow.style.top = event.clientY + 'px';
+});
